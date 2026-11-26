@@ -1,224 +1,195 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <title>Bahare Fatemi | Bahare Fatemi's homepage</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- favicon -->
-    <link href="favicon.png" rel=icon>
+  <!--
+    Content Security Policy. This page runs no JavaScript and only loads its
+    own stylesheet and images, plus the Google Fonts stylesheet and font files.
 
-    <!-- web-fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Hind:300,400,500,600,700" rel="stylesheet">
+    TODO(security): frame-ancestors, X-Frame-Options, X-Content-Type-Options
+    and Permissions-Policy cannot be set from a <meta> tag. If your host lets
+    you configure HTTP response headers, set them there.
 
-    <!-- font-awesome -->
-    <link href="css/font-awesome.min.css" rel="stylesheet">
+    TODO(security): Subresource Integrity cannot be applied to the Google Fonts
+    stylesheet because its contents vary by browser. Self-host the two font
+    families if you want to drop the third-party origins altogether.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- Bootstrap -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+  <title>Bahare Fatemi &ndash; Staff Research Scientist at Google Research</title>
+  <meta name="description" content="Bahare Fatemi is a staff research scientist at Google Research working on relational learning and graph representation learning. She obtained her PhD at the University of British Columbia.">
+  <meta name="author" content="Bahare Fatemi">
+  <meta name="color-scheme" content="light dark">
 
-    <!-- Style CSS -->
-    <link href="css/style.css" rel="stylesheet">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Bahare Fatemi &ndash; Staff Research Scientist at Google Research">
+  <meta property="og:description" content="Staff research scientist at Google Research working on relational learning and graph representation learning.">
 
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+  <link rel="icon" href="favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Newsreader:opsz,wght@6..72,400..500&amp;display=swap">
+  <link rel="stylesheet" href="css/main.css">
 </head>
-<body id="page-top" data-spy="scroll" data-target=".navbar">
-<div id="main-wrapper">
-<!-- Page Preloader -->
-<div id="preloader">
-    <div id="status">
-        <div class="status-mes"></div>
+<body>
+<a class="skip-link" id="skip-link" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <header class="profile" id="profile">
+    <img class="profile__photo" src="img/image.jpeg" alt="Portrait of Bahare Fatemi" width="152" height="152">
+
+    <h1 class="profile__name">Bahare Fatemi <span class="profile__pronouns">(she/her)</span></h1>
+    <p class="profile__role">Staff Research Scientist at Google Research</p>
+
+    <div class="profile__bio">
+      <p>
+        I'm a staff research scientist at Google Research. I obtained my PhD at the University of British Columbia under the supervision of Prof. David Poole. My focus of research is relational learning and graph representation learning. I interned at Google Research, Facebook AI Research, Borealis AI, and Element AI. Before starting my PhD, I did my MSc at UBC working on relational learning for information retrieval.
+      </p>
     </div>
+
+    <ul class="profile__links" role="list">
+      <li class="profile__cta">
+        <a class="button" id="link-cv" href="./Resume.pdf" download>Download CV <span class="button__hint">PDF</span></a>
+      </li>
+      <li><a class="link link--external" id="link-scholar" rel="me" href="https://scholar.google.ca/citations?user=ddybJHUAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a class="link link--external" id="link-linkedin" rel="me" href="https://www.linkedin.com/in/bahare-fatemi-b0049179/">LinkedIn</a></li>
+      <li><a class="link link--external" id="link-twitter" rel="me" href="https://twitter.com/BahareFatemi">Twitter</a></li>
+    </ul>
+  </header>
+
+  <main class="content" id="main" tabindex="-1">
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 class="section__title" id="experience-title">Work Experience</h2>
+
+      <ol class="timeline" role="list">
+        <li class="entry">
+          <p class="entry__date"><time datetime="2026-11">Nov 2026</time> &ndash; Present</p>
+          <div class="entry__body">
+            <h3 class="entry__title">Staff Research Scientist</h3>
+            <p class="entry__org">Google Research <span class="entry__place">Montreal, Canada</span></p>
+            <p class="entry__text">OMEGA team.</p>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__date"><time datetime="2025-04">Apr 2025</time> &ndash; <time datetime="2026-11">Nov 2026</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">Senior Research Scientist</h3>
+            <p class="entry__org">Google Research <span class="entry__place">Montreal, Canada</span></p>
+            <p class="entry__text">OMEGA team.</p>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__date"><time datetime="2022-08">Aug 2022</time> &ndash; <time datetime="2025-04">Apr 2025</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">Research Scientist</h3>
+            <p class="entry__org">Google Research <span class="entry__place">Montreal, Canada</span></p>
+            <p class="entry__text">OMEGA team.</p>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__date"><time datetime="2021-12">Dec 2021</time> &ndash; <time datetime="2022-03">Mar 2022</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">Research Intern</h3>
+            <p class="entry__org">Google Research <span class="entry__place">Montreal, Canada</span></p>
+            <p class="entry__text">Research on multi-hop reasoning for open-domains.</p>
+            <p class="entry__meta">Supervisors: Deepak Ramachandran and Annie Louis.</p>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__date"><time datetime="2021-06">Jun 2021</time> &ndash; <time datetime="2021-11">Nov 2021</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">Research Intern</h3>
+            <p class="entry__org">Facebook AI Research <span class="entry__place">Montreal, Canada</span></p>
+            <p class="entry__text">Research on knowledge-based recommender systems.</p>
+            <p class="entry__meta">Supervisor: Adriana Romero-Soriano.</p>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__date"><time datetime="2020-06">Jun 2020</time> &ndash; <time datetime="2020-10">Oct 2020</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">Research Intern</h3>
+            <p class="entry__org">Borealis AI <span class="entry__place">Montreal, Canada</span></p>
+            <p class="entry__text">Research on structure learning for Graph Neural Networks.</p>
+            <p class="entry__meta">Supervisor: Layla El Asri.</p>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__date"><time datetime="2018-11">Nov 2018</time> &ndash; <time datetime="2020-05">May 2020</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">Research Intern</h3>
+            <p class="entry__org">Element AI <span class="entry__place">Montreal, Canada</span></p>
+            <p class="entry__text">Research on representation learning for knowledge (hyper)graphs.</p>
+            <p class="entry__meta">Supervisors: David Vazquez Bermudez and Perouz Taslakian.</p>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__date"><time datetime="2016-07">Jul 2016</time> &ndash; <time datetime="2017-09">Sep 2017</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">Machine Learning Contractor</h3>
+            <p class="entry__org">TELUS <span class="entry__place">Vancouver, Canada</span></p>
+            <p class="entry__text">Designed a probabilistic entity-resolution model for searching TELUS billing accounts.</p>
+            <p class="entry__meta">Supervisor: Mike Tyndall.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <h2 class="section__title" id="education-title">Education</h2>
+
+      <ol class="timeline" role="list">
+        <li class="entry">
+          <p class="entry__date"><time datetime="2017">2017</time> &ndash; <time datetime="2022">2022</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">Ph.D. in Computer Science</h3>
+            <p class="entry__org">University of British Columbia <span class="entry__place">Vancouver, Canada</span></p>
+            <p class="entry__text">Research Area: Relational Reasoning, Graph Representation Learning.</p>
+            <p class="entry__meta">Supervisor: Prof. David Poole</p>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__date"><time datetime="2015">2015</time> &ndash; <time datetime="2017">2017</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">M.Sc. in Computer Science</h3>
+            <p class="entry__org">University of British Columbia <span class="entry__place">Vancouver, Canada</span></p>
+            <p class="entry__text">Research Area: Machine Learning, NLP, Information Retrieval.</p>
+            <p class="entry__meta">Supervisor: Prof. David Poole</p>
+          </div>
+        </li>
+
+        <li class="entry">
+          <p class="entry__date"><time datetime="2011">2011</time> &ndash; <time datetime="2015">2015</time></p>
+          <div class="entry__body">
+            <h3 class="entry__title">B.Sc. in Computer Engineering</h3>
+            <p class="entry__org">Amirkabir University of Technology <span class="entry__place">Tehran, Iran</span></p>
+            <p class="entry__text">Thesis: Efficient elimination ordering for inference in probabilistic graphical models.</p>
+            <p class="entry__meta">Supervisor: Prof. Shahram Khadivi</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Bahare Fatemi</p>
+  </footer>
+
 </div>
-
-<div class="columns-block container">
-<div class="left-col-block blocks">
-    <header class="header theiaStickySidebar">
-        <div class="profile-img">
-            <img src="img/image.jpeg" class="img-responsive" alt=""/>
-        </div>
-        <div class="content">
-            <h1>Bahare Fatemi (she/her)</h1>
-            <span class="lead">Staff Research Scientist at Google Research</span>
-
-            <div class="about-text">
-                <p>
-                    I'm a research scientist at Google Research. I obtained my PhD at the University of British Columbia under the supervision of Prof. David Poole. My focus of research is relational learning and graph representation learning. I interned at Google Research, Facebook AI Research, Borealis AI, and Element AI. Before starting my PhD, I did my MSc at UBC working on relational learning for information retrieval.
-                </p>
-
-                <p> Please download my CV from <a href="./Resume.pdf" download>here</a>.</p>
-            </div>
-
-
-            <ul class="social-icon">
-                <li><a href="https://www.linkedin.com/in/bahare-fatemi-b0049179/"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-                <li><a href="https://scholar.google.ca/citations?user=ddybJHUAAAAJ&hl=en"><i class="fa fa-graduation-cap" aria-hidden="true"></i></a></li>
-                <li><a href="https://twitter.com/BahareFatemi"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-            </ul>
-        </div>
-
-    </header>
-    <!-- .header-->
-</div>
-<!-- .left-col-block -->
-
-
-<div class="right-col-block blocks">
-<div class="theiaStickySidebar">
-
-
-
-<section class="section-wrapper section-experience gray-bg">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title"><h2>Work Experience</h2></div>
-            </div>
-        </div>
-        <!--.row-->
-        <div class="row">
-            <div class="col-md-12">
-                <div class="content-item">
-                    <small>August 2022 - ongoing</small>
-                    <h3>Research Scientist</h3>  <h4>Google Research</h4>
-                    <h4> Graph mining team.</h4>
-                    <p>Montreal, Canada</p>
-                </div>
-            
-                <div class="content-item">
-                    <small>December 2021 - March 2022</small>
-                    <h3>Research Intern</h3>  <h4>Google Research</h4>
-                    <h4> Research on multi-hop reasoning for open-domains.</h4>
-                    <h4>Supervisors: Deepak Ramachandran and Annie Louis.</h4> 
-                    <p>Montreal, Canada</p>
-                </div>
-                
-                <div class="content-item">
-                    <small>June 2021 - November 2021</small>
-                    <h3>Research Intern</h3>  <h4>Facebook AI Research</h4>
-                    <h4> Research on knowledge-based recommender systems.</h4>
-                    <h4>Supervisor: Adriana Romero-Soriano.</h4> 
-                    <p>Montreal, Canada</p>
-                </div>
-                
-                <div class="content-item">
-                    <small>June 2020 - October 2020</small>
-                    <h3>Research Intern</h3>  <h4>Borealis AI</h4>
-                    <h4> Research on structure learning for Graph Neural Networks.</h4>
-                    <h4>Supervisor: Layla El Asri.</h4> 
-                    <p>Montreal, Canada</p>
-                </div>
-                <!-- .experience-item -->
-                <div class="content-item">
-                    <small>November 2018 - May 2020</small>
-                    <h3>Research Intern</h3>
-                    <h4>Element AI</h4>
-                    <h4> Research on representation learning for knowledge (hyper)graphs.</h4>
-                    <h4>Supervisors: David Vazquez Bermudez and Perouz Taslakian.</h4> 
-                    <p>Montreal, Canada</p>
-                </div>
-                <!-- .experience-item -->
-                <div class="content-item">
-                    <small>July 2016 - September 2017</small>
-                    <h3>Machine Learning Contractor</h3>
-                    <h4>TELUS</h4>
-                    <h4> Designed a probabilistic entity-resolution model for searching TELUS billing accounts.</h4>
-                    <h4>Supervisor: Mike Tyndall.</h4> 
-                    <p>Vancouver, Canada</p>
-                </div>
-
-            </div>
-        </div>
-        <!--.row-->
-    </div>
-    <!-- .container-fluid -->
-
-</section>
-<!-- .section-experience -->
-
-
-    <section class="section-wrapper section-education">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title"><h2>Education</h2></div>
-            </div>
-        </div>
-        <!--.row-->
-        <div class="row">
-            <div class="col-md-12">
-                <div class="content-item">
-                    <small>2017 - 2022</small> 
-                    <h3>Ph.D. in Computer Science, University of British Columbia</h3>
-                    <h4>Research Area: Relational Reasoning, Graph Representation Learning.</h4>
-                    <h4>Supervisor: Prof. David Poole</h4>
-                    <p>Vancouver, Canada</p>
-                </div>
-                <!-- .experience-item -->
-                <div class="content-item">
-                    <small>2015 - 2017</small>
-                    <h3>M.Sc in Computer Science, University of British Columbia</h3>
-                    <h4>Research Area: Machine Learning, NLP, Information Retrieval.</h4>
-                    <h4>Supervisor: Prof. David Poole</h4>
-                    <p>Vancouver, Canada</p>
-                </div>
-                <!-- .experience-item -->
-                <div class="content-item">
-                    <small>2011 - 2015</small>
-                    <h3>B.Sc. in Computer Engineering, Amirkabir University of Technology</h3>
-                    <h4>Thesis: Efficient elimination ordering for inference in probabilistic graphical models.</h4>
-                    <h4>Supervisor: Prof. Shahram Khadivi</h4>
-                    <p>Tehran, Iran</p>
-                </div>
-                <!-- .experience-item -->
-            </div>
-        </div>
-        <!--.row-->
-    </div>
-    <!-- .container-fluid -->
-
-</section>
-<!-- .section-education -->
-
-    
-<footer class="footer">
-    <div class="copyright-section">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="copytext">&copy; Resumex. All rights reserved | Design By: <a
-                            href="https://themehippo.com">themehippo</a></div>
-                </div>
-            </div>
-            <!--.row-->
-        </div>
-        <!-- .container-fluid -->
-    </div>
-    <!-- .copyright-section -->
-</footer>
-<!-- .footer -->
-</div>
-<!-- Sticky -->
-</div>
-<!-- .right-col-block -->
-</div>
-<!-- .columns-block -->
-</div>
-<!-- #main-wrapper -->
-
-<!-- jquery -->
-<script src="js/jquery-2.1.4.min.js"></script>
-
-<!-- Bootstrap -->
-<script src="js/bootstrap.min.js"></script>
-<script src="js/theia-sticky-sidebar.js"></script>
-<script src="js/scripts.js"></script>
 </body>
 </html>
+
