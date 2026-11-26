@@ -1,0 +1,493 @@
+/* ==========================================================================
+   Bahare Fatemi - personal homepage
+   Plain CSS. No build step, no JavaScript.
+
+   Contents
+     1. Design tokens
+     2. Base
+     3. Page layout
+     4. Profile
+     5. Links and buttons
+     6. Sections and timeline entries
+     7. Footer
+     8. Motion
+     9. Print
+   ========================================================================== */
+
+/* 1. Design tokens
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #faf8f4;
+  --ink: #1d1c1a;
+  --ink-soft: #45433f;
+  --muted: #6e6a62;
+  --rule: #e4dfd6;
+  --accent: #0e5a54;
+  --accent-ink: #ffffff;
+  --shadow-rgb: 28 24 18;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia,
+    serif;
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page-top: clamp(2rem, 6vw, 5rem);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151514;
+    --ink: #ece9e2;
+    --ink-soft: #cdc9c0;
+    --muted: #9c978d;
+    --rule: #32302d;
+    --accent: #86d2c8;
+    --accent-ink: #10201e;
+    --shadow-rgb: 0 0 0;
+  }
+}
+
+/* 2. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  /* A soft wash of the accent colour behind the profile, for a little depth. */
+  background-image: radial-gradient(
+    70rem 36rem at 10% -8rem,
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-250%);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* 3. Page layout
+   ========================================================================== */
+
+.page {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: var(--page-top) var(--gutter) 2.5rem;
+}
+
+@media (min-width: 60rem) {
+  .page {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .site-footer {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Keep the profile in view while the timeline scrolls, but only when the
+   window is tall enough to show all of it. */
+@media (min-width: 60rem) and (min-height: 54rem) {
+  .profile {
+    position: sticky;
+    top: var(--page-top);
+  }
+}
+
+/* 4. Profile
+   ========================================================================== */
+
+.profile__photo {
+  display: block;
+  width: clamp(7.5rem, 30vw, 9.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 1.25rem;
+  background: var(--rule);
+  box-shadow:
+    0 1px 2px rgb(var(--shadow-rgb) / 0.1),
+    0 14px 30px -14px rgb(var(--shadow-rgb) / 0.45);
+}
+
+.profile__name {
+  margin-top: 1.5rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(2.125rem, 1.6rem + 2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.profile__pronouns {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.profile__role {
+  margin-top: 0.6rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.profile__bio {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+}
+
+.profile__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.profile__cta {
+  flex-basis: 100%;
+  margin-bottom: 0.25rem;
+}
+
+/* 5. Links and buttons
+   ========================================================================== */
+
+.link {
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Decorative arrow for links that leave the site. The second declaration
+   gives it empty alt text so screen readers skip it. */
+.link--external::after {
+  content: "\2197\FE0E";
+  content: "\2197\FE0E" / "";
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.85em;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.link--external:hover::after {
+  transform: translate(2px, -2px);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(var(--shadow-rgb) / 0.2),
+    0 10px 20px -12px rgb(var(--shadow-rgb) / 0.55);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.button:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: none;
+}
+
+.button__hint {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+/* 6. Sections and timeline entries
+   ========================================================================== */
+
+.section + .section {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.section__title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section__title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.timeline {
+  margin-top: 0.25rem;
+}
+
+.entry {
+  display: grid;
+  gap: 0.35rem 1.5rem;
+  padding-block: 1.6rem;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--rule);
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+  .entry {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+
+  /* Line the date up with the first line of the title. */
+  .entry__date {
+    padding-top: 0.3rem;
+  }
+}
+
+.entry__date {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.entry__title {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.entry__org {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* On narrow screens the location sits on its own line. From 40rem up it
+   follows the organisation after a dot. */
+.entry__place {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (min-width: 40rem) {
+  .entry__place {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  .entry__place::before {
+    content: "\00B7";
+    margin-inline: 0.15em 0.4em;
+  }
+}
+
+.entry__text {
+  margin-top: 0.6rem;
+}
+
+.entry__meta {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* 7. Footer
+   ========================================================================== */
+
+.site-footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* 8. Motion
+   ========================================================================== */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .profile,
+  .section {
+    animation: rise 0.6s var(--ease-out) backwards;
+  }
+
+  .section:nth-of-type(1) {
+    animation-delay: 0.08s;
+  }
+
+  .section:nth-of-type(2) {
+    animation-delay: 0.16s;
+  }
+}
+
+/* 9. Print
+   ========================================================================== */
+
+@media print {
+  :root {
+    --paper: #ffffff;
+    --ink: #000000;
+    --ink-soft: #1a1a1a;
+    --muted: #4d4d4d;
+    --rule: #cccccc;
+    --accent: #000000;
+  }
+
+  /* Type and spacing are sized in rem, so this scales the whole page. */
+  html {
+    font-size: 10pt;
+  }
+
+  body {
+    background-image: none;
+  }
+
+  .page {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .profile {
+    position: static;
+    margin-bottom: 2rem;
+  }
+
+  .profile__photo {
+    box-shadow: none;
+  }
+
+  .skip-link,
+  .profile__cta,
+  .link--external::after {
+    display: none;
+  }
+
+  .entry {
+    padding-block: 1rem;
+    break-inside: avoid;
+  }
+
+  .site-footer {
+    margin-top: 2rem;
+  }
+}
+
