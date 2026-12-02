@@ -162,8 +162,8 @@ main:focus {
 .page {
   position: relative;
   display: grid;
-  gap: clamp(2.5rem, 6vw, 5rem);
-  max-width: 70rem;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  max-width: 80rem;
   margin-inline: auto;
   padding: var(--page-top) var(--gutter) 2.5rem;
 }
@@ -243,7 +243,7 @@ html:has(#theme-toggle:checked) .theme-toggle__text::before {
 
 @media (min-width: 60rem) {
   .page {
-    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
     align-items: start;
   }
 
@@ -481,7 +481,7 @@ html:has(#theme-toggle:checked) .theme-toggle__text::before {
 
 @media (min-width: 40rem) {
   .entry {
-    grid-template-columns: 10rem minmax(0, 1fr);
+    grid-template-columns: 9.5rem minmax(0, 1fr);
   }
 
   /* Line the date up with the first line of the title. */
