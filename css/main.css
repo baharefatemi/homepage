@@ -399,6 +399,64 @@ main:focus {
   font-size: 0.9375rem;
 }
 
+.roles {
+  position: relative;
+  margin-top: 0.9rem;
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--rule);
+}
+
+.roles__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+@media (min-width: 40rem) {
+  .roles__item {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.1rem 1rem;
+  }
+}
+
+.roles__item + .roles__item {
+  margin-top: 0.55rem;
+}
+
+.roles__item::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 0.62em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--rule);
+  transform: translate(-50%, -50%);
+}
+
+.roles__item--current::before {
+  background: var(--accent);
+}
+
+.roles__title {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.roles__date {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
 /* 7. Footer
    ========================================================================== */
 
