@@ -39,6 +39,18 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+html:has(#theme-toggle:checked) {
+  color-scheme: dark;
+  --paper: #151514;
+  --ink: #ece9e2;
+  --ink-soft: #cdc9c0;
+  --muted: #9c978d;
+  --rule: #32302d;
+  --accent: #86d2c8;
+  --accent-ink: #10201e;
+  --shadow-rgb: 0 0 0;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #151514;
@@ -49,6 +61,18 @@
     --accent: #86d2c8;
     --accent-ink: #10201e;
     --shadow-rgb: 0 0 0;
+  }
+
+  html:has(#theme-toggle:checked) {
+    color-scheme: light;
+    --paper: #faf8f4;
+    --ink: #1d1c1a;
+    --ink-soft: #45433f;
+    --muted: #6e6a62;
+    --rule: #e4dfd6;
+    --accent: #0e5a54;
+    --accent-ink: #ffffff;
+    --shadow-rgb: 28 24 18;
   }
 }
 
@@ -136,11 +160,85 @@ main:focus {
    ========================================================================== */
 
 .page {
+  position: relative;
   display: grid;
   gap: clamp(2.5rem, 6vw, 5rem);
   max-width: 70rem;
   margin-inline: auto;
   padding: var(--page-top) var(--gutter) 2.5rem;
+}
+
+.theme-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.theme-toggle {
+  position: absolute;
+  top: clamp(1.25rem, 3vw, 2rem);
+  right: var(--gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+html:has(#theme-toggle:focus-visible) .theme-toggle {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.theme-toggle__icon::before {
+  content: "\263E\FE0E";
+}
+
+.theme-toggle__text::before {
+  content: "Dark";
+}
+
+html:has(#theme-toggle:checked) .theme-toggle__icon::before {
+  content: "\2600\FE0E";
+}
+
+html:has(#theme-toggle:checked) .theme-toggle__text::before {
+  content: "Light";
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-toggle__icon::before {
+    content: "\2600\FE0E";
+  }
+
+  .theme-toggle__text::before {
+    content: "Light";
+  }
+
+  html:has(#theme-toggle:checked) .theme-toggle__icon::before {
+    content: "\263E\FE0E";
+  }
+
+  html:has(#theme-toggle:checked) .theme-toggle__text::before {
+    content: "Dark";
+  }
 }
 
 @media (min-width: 60rem) {
@@ -156,7 +254,7 @@ main:focus {
 
 /* Keep the profile in view while the timeline scrolls, but only when the
    window is tall enough to show all of it. */
-@media (min-width: 60rem) and (min-height: 54rem) {
+@media (min-width: 60rem) and (min-height: 56rem) {
   .profile {
     position: sticky;
     top: var(--page-top);
@@ -192,7 +290,7 @@ main:focus {
 
 .profile__pronouns {
   display: block;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -202,16 +300,16 @@ main:focus {
 }
 
 .profile__role {
-  margin-top: 0.6rem;
-  color: var(--ink);
+  margin-top: 0.75rem;
+  color: var(--accent);
   font-size: 1.0625rem;
-  font-weight: 500;
+  font-weight: 600;
   text-wrap: balance;
 }
 
 .profile__bio {
   max-width: 36rem;
-  margin-top: 1.25rem;
+  margin-top: 1.15rem;
 }
 
 .profile__links {
@@ -225,6 +323,29 @@ main:focus {
 .profile__cta {
   flex-basis: 100%;
   margin-bottom: 0.25rem;
+}
+
+.profile__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.profile__nav-link {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.profile__nav-link:hover {
+  color: var(--ink);
 }
 
 /* 5. Links and buttons
@@ -338,6 +459,24 @@ main:focus {
 
 .entry:last-child {
   padding-bottom: 0;
+}
+
+.entry--compact {
+  padding-block: 1.05rem;
+}
+
+.entry--compact .entry__title {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.entry--compact .entry__text {
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+}
+
+.entry--compact .entry__meta {
+  font-size: 0.875rem;
 }
 
 @media (min-width: 40rem) {
@@ -538,6 +677,8 @@ main:focus {
   }
 
   .skip-link,
+  .theme-toggle,
+  .profile__nav,
   .profile__cta,
   .link--external::after {
     display: none;
