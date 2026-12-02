@@ -109,6 +109,10 @@ main:focus {
   outline: none;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .skip-link {
   position: absolute;
   top: 1rem;
