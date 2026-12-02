@@ -46,7 +46,10 @@
 
 <div class="page">
 
+  <label class="theme-toggle" for="theme-toggle" title="Toggle light or dark theme"><span class="theme-toggle__icon" aria-hidden="true"></span><span class="theme-toggle__text"></span></label>
+
   <header class="profile" id="profile">
+    <input class="theme-input" type="checkbox" id="theme-toggle" aria-label="Toggle color theme">
     <img class="profile__photo" src="img/image.jpeg" alt="Portrait of Bahare Fatemi" width="152" height="152">
 
     <h1 class="profile__name">Bahare Fatemi <span class="profile__pronouns">(she/her)</span></h1>
@@ -66,6 +69,11 @@
       <li><a class="link link--external" id="link-linkedin" rel="me" href="https://www.linkedin.com/in/bahare-fatemi-8a8991339/">LinkedIn</a></li>
       <li><a class="link link--external" id="link-twitter" rel="me" href="https://twitter.com/BahareFatemi">Twitter</a></li>
     </ul>
+
+    <nav class="profile__nav" aria-label="Sections">
+      <a class="profile__nav-link" href="#experience">Work Experience</a>
+      <a class="profile__nav-link" href="#education">Education</a>
+    </nav>
   </header>
 
   <main class="content" id="main" tabindex="-1">
@@ -97,7 +105,7 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry entry--compact">
           <p class="entry__date"><time datetime="2021-12">Dec 2021</time> &ndash; <time datetime="2022-03">Mar 2022</time></p>
           <div class="entry__body">
             <h3 class="entry__title">Research Intern</h3>
@@ -107,7 +115,7 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry entry--compact">
           <p class="entry__date"><time datetime="2021-06">Jun 2021</time> &ndash; <time datetime="2021-11">Nov 2021</time></p>
           <div class="entry__body">
             <h3 class="entry__title">Research Intern</h3>
@@ -117,7 +125,7 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry entry--compact">
           <p class="entry__date"><time datetime="2020-06">Jun 2020</time> &ndash; <time datetime="2020-10">Oct 2020</time></p>
           <div class="entry__body">
             <h3 class="entry__title">Research Intern</h3>
@@ -127,7 +135,7 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry entry--compact">
           <p class="entry__date"><time datetime="2018-11">Nov 2018</time> &ndash; <time datetime="2020-05">May 2020</time></p>
           <div class="entry__body">
             <h3 class="entry__title">Research Intern</h3>
@@ -137,7 +145,7 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry entry--compact">
           <p class="entry__date"><time datetime="2016-07">Jul 2016</time> &ndash; <time datetime="2017-09">Sep 2017</time></p>
           <div class="entry__body">
             <h3 class="entry__title">Machine Learning Contractor</h3>
